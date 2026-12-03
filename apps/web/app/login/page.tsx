@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 
-type Mode = 'login' | 'register';
+type Mode = 'login' | 'register' | 'forgot';
 
 // Lightweight client-side logger so auth issues are debuggable straight from the
 // browser console in production. The `[auth]` prefix makes them easy to filter.
@@ -60,6 +60,8 @@ export default function LoginPage() {
       setError(decodeURIComponent(errParam));
     }
     if (msgParam) setNotice(decodeURIComponent(msgParam));
+    // /reset-password links here with ?forgot=1 when the link has expired.
+    if (params.get('forgot')) setMode('forgot');
   }, []);
 
   const redirectTo =
@@ -75,6 +77,20 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      if (mode === 'forgot') {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/api/auth/callback?next=/reset-password`,
+        });
+        // Log only the outcome, not the email. The notice is the same whether or
+        // not the account exists, so the form does not reveal registered emails.
+        authLog('resetPasswordForEmail:result', { error: error ? error.message : null });
+        if (error) throw error;
+        setNotice(
+          'If an account exists for that email, a reset link is on its way. ' +
+            'Check your inbox and spam folder.',
+        );
+        return;
+      }
       if (mode === 'login') {
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
@@ -168,10 +184,14 @@ export default function LoginPage() {
     <div className="min-h-screen bg-bg flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <h1 className="text-text-primary text-2xl font-bold mb-2">
-          {mode === 'login' ? 'Welcome back' : 'Create account'}
+          {mode === 'login' ? 'Welcome back' : mode === 'forgot' ? 'Reset password' : 'Create account'}
         </h1>
         <p className="text-text-muted text-sm mb-8">
-          {mode === 'login' ? 'Sign in to continue.' : 'Start organizing your tasks.'}
+          {mode === 'login'
+            ? 'Sign in to continue.'
+            : mode === 'forgot'
+              ? 'Enter your email and we will send you a reset link.'
+              : 'Start organizing your tasks.'}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -189,20 +209,36 @@ export default function LoginPage() {
             />
           </div>
 
-          <div>
-            <label className="block text-text-secondary text-xs font-medium mb-1.5">
-              Password
-            </label>
-            <input
-              type="password"
-              placeholder="••••••••••••"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              minLength={12}
-              className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary text-sm placeholder-text-muted focus:outline-none focus:border-accent"
-            />
-          </div>
+          {mode !== 'forgot' && (
+            <div>
+              <label className="block text-text-secondary text-xs font-medium mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                placeholder="••••••••••••"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+                minLength={12}
+                className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-text-primary text-sm placeholder-text-muted focus:outline-none focus:border-accent"
+              />
+              {mode === 'login' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('forgot');
+                    setError(null);
+                    setNotice(null);
+                    setNeedsConfirm(false);
+                  }}
+                  className="mt-2 text-accent text-xs hover:text-accent-dark transition-colors"
+                >
+                  Forgot password?
+                </button>
+              )}
+            </div>
+          )}
 
           {notice && (
             <p className="text-text-secondary text-sm bg-surface border border-border rounded-xl px-4 py-3">
@@ -217,7 +253,13 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-accent text-white font-semibold rounded-xl py-3 text-sm hover:bg-accent-dark transition-colors disabled:opacity-50"
           >
-            {loading ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
+            {loading
+              ? 'Please wait…'
+              : mode === 'login'
+                ? 'Sign in'
+                : mode === 'forgot'
+                  ? 'Send reset link'
+                  : 'Create account'}
           </button>
         </form>
 
