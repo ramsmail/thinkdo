@@ -19,7 +19,8 @@ const PowerSyncProvider = dynamic(
 
 export function ClientLayout({ children }: PropsWithChildren) {
   const pathname      = usePathname();
-  const isLogin       = pathname === '/login';
+  // Auth pages render without the app shell or PowerSync.
+  const isLogin       = pathname === '/login' || pathname === '/reset-password';
   const [showCreate, setShowCreate]   = useState(false);
   const [showCapture, setShowCapture] = useState(false);
 
