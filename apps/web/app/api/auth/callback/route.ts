@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { safeNextPath } from '@/lib/auth/safe-next';
 
 // Handles email-confirmation and OAuth/magic-link returns. Supabase may send the
 // user back with either a `token_hash` + `type` (verifyOtp flow — works across
@@ -48,5 +49,10 @@ export async function GET(request: Request) {
     return toLogin(err?.message ?? 'Could not confirm your email. The link may have expired.');
   }
 
-  return NextResponse.redirect(`${origin}/inbox`);
+  // Password recovery always lands on the reset page. Other flows use the
+  // allowlisted `next` param (falls back to /inbox).
+  const destination =
+    type === 'recovery' ? '/reset-password' : safeNextPath(searchParams.get('next'));
+
+  return NextResponse.redirect(`${origin}${destination}`);
 }
