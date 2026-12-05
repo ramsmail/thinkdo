@@ -3,14 +3,15 @@ import { View, SectionList, Text, StyleSheet } from 'react-native';
 import type { SectionListData } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { useAgendaTasks, useTodayStats, groupAgendaTasks, type AgendaSection } from '@todolist/db';
-import { typography } from '@todolist/ui';
+import { useAgendaTasks, useTodayStats, groupAgendaTasks, type AgendaSection } from '@thinkdo/db';
+import { typography } from '@thinkdo/ui';
 import { homeColors, homePriorityColor } from '../../components/home/homeTheme';
 import { SwipeableTaskRow, type TaskRowData } from '../../components/SwipeableTaskRow';
 import { TodayHeader } from '../../components/home/TodayHeader';
 import { FAB } from '../../components/FAB';
 import { QuickCaptureModal } from '../../components/QuickCaptureModal';
 import { useTaskActions } from '../../hooks/useTaskActions';
+import { CAPTURE_DEFAULT_PRIORITY } from '../../lib/resolveTaskPriority';
 
 // The app's landing tab. Merges what used to be three overlapping screens:
 // the old Home dashboard's real widgets live in TodayHeader, and its "Top
@@ -78,7 +79,7 @@ export default function TodayScreen() {
       />
 
       <FAB onPress={openCapture} />
-      <QuickCaptureModal visible={capturing} onClose={closeCapture} />
+      <QuickCaptureModal visible={capturing} onClose={closeCapture} defaultPriority={CAPTURE_DEFAULT_PRIORITY} />
     </SafeAreaView>
   );
 }

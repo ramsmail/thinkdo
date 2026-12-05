@@ -34,8 +34,10 @@ A developer build service — end users never touch it. It provides:
 - **EAS Submit** — uploads to Google Play / App Store.
 - **Env vars & build profiles** — configured in `apps/mobile/eas.json`.
 
-EAS project: `@ramsmail/todolist` (`projectId` + `owner` are committed in
-`apps/mobile/app.json`).
+EAS project: `@ramsmail/thinkdo` (`projectId` + `owner` are committed in
+`apps/mobile/app.json`). EAS identifies the project by `projectId`; if the
+project in the Expo dashboard still shows the old `todolist` name, rename it
+there to match the `slug`.
 
 ## Build profiles (`apps/mobile/eas.json`)
 
