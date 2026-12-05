@@ -23,7 +23,10 @@
         "backgroundColor": "#F4F1EB",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.rameshv.thinkdo"
+      "package": "com.rameshv.thinkdo",
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ]
     },
     "plugins": [
       "expo-secure-store",
@@ -46,7 +49,9 @@
       [
         "expo-notifications",
         {
-          "sounds": ["./assets/sounds/checkin.wav"]
+          "sounds": [
+            "./assets/sounds/checkin.wav"
+          ]
         }
       ],
       [
@@ -60,7 +65,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "43def8dd-5686-4982-9a95-fb09ec9ddec5"
+        "projectId": "3f969738-7340-479f-b008-0751e9d0af74"
       }
     },
     "runtimeVersion": {
