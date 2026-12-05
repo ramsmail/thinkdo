@@ -6,6 +6,7 @@ vi.mock('react-native', () => ({ Platform: { OS: 'android' } }));
 
 vi.mock('expo-notifications', () => ({
   AndroidImportance: { HIGH: 4, DEFAULT: 3 },
+  AndroidAudioUsage: { ALARM: 4 },
   setNotificationHandler: vi.fn(),
   setNotificationChannelAsync: vi.fn(async (id: string) => {
     calls.push(`channel:${id}`);
@@ -36,6 +37,7 @@ describe('registerNotificationInfrastructure', () => {
     expect(calls).toEqual(expect.arrayContaining([
       'channel:reminders',
       'channel:triage',
+      'channel:nudge_alarm',
       'channel:checkin',
       'category:reminder',
       'category:p1_card',

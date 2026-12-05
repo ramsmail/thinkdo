@@ -23,6 +23,11 @@ async function safely(label: string, fn: () => Promise<unknown>): Promise<void> 
   }
 }
 
+// The daily nudge plays through its own channel at alarm volume. Android locks
+// a channel's sound and audio usage at creation, so it needs a new id rather
+// than changing 'triage' on existing installs.
+export const NUDGE_CHANNEL_ID = 'nudge_alarm';
+
 export async function registerNotificationInfrastructure(): Promise<void> {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -45,6 +50,12 @@ export async function registerNotificationInfrastructure(): Promise<void> {
     await safely('reminders channel', () => Notifications.setNotificationChannelAsync('reminders', {
       name: 'Reminders',
       importance: Notifications.AndroidImportance.HIGH,
+    }));
+    await safely('nudge alarm channel', () => Notifications.setNotificationChannelAsync(NUDGE_CHANNEL_ID, {
+      name: 'Daily inbox nudge',
+      importance: Notifications.AndroidImportance.HIGH,
+      sound: 'default',
+      audioAttributes: { usage: Notifications.AndroidAudioUsage.ALARM },
     }));
     await safely('triage channel', () => Notifications.setNotificationChannelAsync('triage', {
       name: 'Triage',

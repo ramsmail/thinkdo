@@ -9,7 +9,7 @@ import { useAuth } from '../auth/AuthContext';
 import { createReconciler, type PendingReminder } from '../notifications/reconciliation';
 import { normalizeCheckinTime } from '../notifications/checkinContent';
 import { buildCheckinRequest } from '../notifications/checkinRequest';
-import { registerNotificationInfrastructure } from '../notifications/setup';
+import { registerNotificationInfrastructure, NUDGE_CHANNEL_ID } from '../notifications/setup';
 
 // Repeating daily trigger for the nudge and P1 cards. A one-shot DATE trigger
 // only fires once, so the next day's alert depended on the app happening to
@@ -92,7 +92,7 @@ export function useNotificationReconciliation() {
               categoryIdentifier: 'nudge',
               data: { url: '/tasks', type: 'nudge' },
             },
-            trigger: dailyTrigger(time, 'triage'),
+            trigger: dailyTrigger(time, NUDGE_CHANNEL_ID),
           }),
 
         getP1CardTasks: () => getP1CardTasks(db),
