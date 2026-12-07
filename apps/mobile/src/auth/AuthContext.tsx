@@ -7,8 +7,13 @@ interface AuthContextValue {
   loading:  boolean;
   signIn:   (email: string, password: string) => Promise<void>;
   signUp:   (email: string, password: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
   signOut:  () => Promise<void>;
 }
+
+// Password reset happens on the web for v1. The reset link opens the web
+// /reset-password page, and the same account then signs in on mobile.
+const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -39,12 +44,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw error;
   };
 
+  const resetPassword = async (email: string) => {
+    if (!WEB_URL) throw new Error('Password reset is not configured (missing EXPO_PUBLIC_WEB_URL).');
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${WEB_URL}/api/auth/callback?next=/reset-password`,
+    });
+    if (error) throw error;
+  };
+
   const signOut = async () => {
     await supabase.auth.signOut();
   };
 
   return (
-    <AuthContext.Provider value={{ session, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ session, loading, signIn, signUp, resetPassword, signOut }}>
       {children}
     </AuthContext.Provider>
   );
