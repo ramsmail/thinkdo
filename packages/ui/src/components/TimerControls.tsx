@@ -89,9 +89,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent,
     borderColor: colors.accent,
   },
+  // Outline style: accent border + accent text stays readable on both light
+  // (Home card is #FFFFFF) and dark backgrounds. Near-white textPrimary does not.
   secondaryButton: {
     backgroundColor: 'transparent',
-    borderColor: colors.border,
+    borderColor: colors.accent,
   },
   buttonPressed: {
     opacity: 0.7,
@@ -104,6 +106,6 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   secondaryButtonText: {
-    color: colors.textPrimary,
+    color: colors.accent,
   },
 });
