@@ -20,7 +20,9 @@ vi.mock('@thinkdo/db', async () => {
 import { createLabel } from '@thinkdo/db';
 
 describe('CreateLabelModal', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('does not render when closed', () => {
     render(<CreateLabelModal open={false} onClose={vi.fn()} />);
@@ -75,7 +77,7 @@ describe('CreateLabelModal', () => {
     fireEvent.click(screen.getByText('Create'));
     await waitFor(() => expect(createLabel).toHaveBeenCalled());
     // After creation the input should be reset
-    expect(input.value).toBe('');
+    expect((input as HTMLInputElement).value).toBe('');
   });
 
   it('shows error message when createLabel throws', async () => {

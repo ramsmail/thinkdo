@@ -9,7 +9,7 @@
     "start:tunnel": "CI=1 expo start --dev-client --tunnel",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "test": "vitest",
+    "test": "vitest run",
     "test:watch": "vitest --watch",
     "typecheck": "tsc --noEmit",
     "e2e:build:ios": "detox build --configuration ios.sim.debug",
