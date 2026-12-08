@@ -1,5 +1,11 @@
-import React, { createContext, useContext, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, ReactNode } from 'react';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import * as Brightness from 'expo-brightness';
 import { usePomodoro as useTimerHook, type PomodoroState } from '../hooks/usePomodoro';
+
+const KEEP_AWAKE_TAG = 'pomodoro-running';
+// Dim value while a session runs: readable, but much less battery than full brightness.
+const RUNNING_BRIGHTNESS = 0.15;
 
 type PomodoroContextValue = Pick<
   PomodoroState,
@@ -14,6 +20,21 @@ const PomodoroContext = createContext<PomodoroContextValue | undefined>(undefine
  */
 export function PomodoroProvider({ children }: { children: ReactNode }) {
   const timerState = useTimerHook();
+  const { isRunning } = timerState;
+
+  // Keep the screen on and dimmed only while a session runs. Restores on pause,
+  // reset, completion (isRunning -> false) and unmount.
+  useEffect(() => {
+    if (!isRunning) return;
+
+    activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
+    Brightness.setBrightnessAsync(RUNNING_BRIGHTNESS).catch(() => {});
+
+    return () => {
+      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+      Brightness.restoreSystemBrightnessAsync().catch(() => {});
+    };
+  }, [isRunning]);
 
   const value = useMemo<PomodoroContextValue>(
     () => ({
