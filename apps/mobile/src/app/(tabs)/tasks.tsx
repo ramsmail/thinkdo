@@ -10,6 +10,7 @@ import { SwipeableTaskRow, type TaskRowData } from '../../components/SwipeableTa
 import { QuadrantTabs } from '../../components/QuadrantTabs';
 import { QuadrantPickerSheet } from '../../components/QuadrantPickerSheet';
 import { FAB } from '../../components/FAB';
+import { PomodoroDock } from '../../components/pomodoro/PomodoroDock';
 import { QuickCaptureModal } from '../../components/QuickCaptureModal';
 import { useTaskActions } from '../../hooks/useTaskActions';
 
@@ -82,12 +83,13 @@ export default function TasksScreen() {
         data={tasks}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        contentContainerStyle={tasks.length === 0 ? styles.emptyContainer : undefined}
+        contentContainerStyle={tasks.length === 0 ? styles.emptyContainer : styles.listContent}
         ListEmptyComponent={
           <Text style={styles.empty}>{EMPTY_COPY[active]}</Text>
         }
       />
 
+      <PomodoroDock />
       <FAB onPress={openCapture} />
 
       <QuickCaptureModal visible={capturing} onClose={closeCapture} defaultPriority={active} />
@@ -107,5 +109,7 @@ const styles = StyleSheet.create({
   title: { ...typography.heading1, color: homeColors.textPrimary, flex: 1 },
   count: { ...typography.caption, color: homeColors.textMuted, fontSize: 14 },
   emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  // Room for the pomodoro pill and FAB so the last row is not hidden behind them.
+  listContent: { paddingBottom: 100 },
   empty: { ...typography.body, color: homeColors.textMuted, marginTop: 80, textAlign: 'center' },
 });

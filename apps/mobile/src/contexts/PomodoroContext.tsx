@@ -9,7 +9,7 @@ const RUNNING_BRIGHTNESS = 0.15;
 
 type PomodoroContextValue = Pick<
   PomodoroState,
-  'displayTime' | 'isRunning' | 'start' | 'pause' | 'reset'
+  'displayTime' | 'timeRemaining' | 'isRunning' | 'start' | 'pause' | 'reset'
 >;
 
 const PomodoroContext = createContext<PomodoroContextValue | undefined>(undefined);
@@ -39,6 +39,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   const value = useMemo<PomodoroContextValue>(
     () => ({
       displayTime: timerState.displayTime,
+      timeRemaining: timerState.timeRemaining,
       isRunning: timerState.isRunning,
       start: timerState.start,
       pause: timerState.pause,
@@ -46,6 +47,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
     }),
     [
       timerState.displayTime,
+      timerState.timeRemaining,
       timerState.isRunning,
       timerState.start,
       timerState.pause,

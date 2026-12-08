@@ -9,6 +9,7 @@ import { homeColors, homePriorityColor } from '../../components/home/homeTheme';
 import { SwipeableTaskRow, type TaskRowData } from '../../components/SwipeableTaskRow';
 import { TodayHeader } from '../../components/home/TodayHeader';
 import { FAB } from '../../components/FAB';
+import { PomodoroDock } from '../../components/pomodoro/PomodoroDock';
 import { QuickCaptureModal } from '../../components/QuickCaptureModal';
 import { useTaskActions } from '../../hooks/useTaskActions';
 import { CAPTURE_DEFAULT_PRIORITY } from '../../lib/resolveTaskPriority';
@@ -78,6 +79,7 @@ export default function TodayScreen() {
         stickySectionHeadersEnabled
       />
 
+      <PomodoroDock />
       <FAB onPress={openCapture} />
       <QuickCaptureModal visible={capturing} onClose={closeCapture} defaultPriority={CAPTURE_DEFAULT_PRIORITY} />
     </SafeAreaView>
