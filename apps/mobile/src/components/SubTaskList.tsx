@@ -15,8 +15,8 @@ interface Props {
 
 interface SubTaskRow {
   id:     string;
-  title:  string;
-  status: string;
+  title:  string | null; // matches the synced column; a row can have no title
+  status: string | null; // nullable in the synced table
 }
 
 export function SubTaskList({ parentTaskId, projectId }: Props) {
@@ -61,7 +61,7 @@ export function SubTaskList({ parentTaskId, projectId }: Props) {
         style={[styles.title, item.status === 'done' && styles.titleDone]}
         numberOfLines={1}
       >
-        {item.title}
+        {item.title ?? ''}
       </Text>
     </View>
   ), [handleComplete]);

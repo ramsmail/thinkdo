@@ -21,6 +21,18 @@
   "pnpm": {
     "overrides": {
       "@powersync/common": "1.57.0"
+    },
+    "packageExtensions": {
+      "react-native-svg": {
+        "dependencies": {
+          "@types/react": "~19.2.17"
+        }
+      },
+      "react-native-gesture-handler": {
+        "dependencies": {
+          "@types/react": "~19.2.17"
+        }
+      }
     }
   }
 }
