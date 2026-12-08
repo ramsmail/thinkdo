@@ -15,7 +15,11 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.rameshv.thinkdo"
+      "bundleIdentifier": "com.rameshv.thinkdo",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Allow ThinkDo to use speech recognition for voice capture.",
+        "NSMicrophoneUsageDescription": "Allow ThinkDo to use the microphone for voice capture."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -23,7 +27,10 @@
         "backgroundColor": "#F4F1EB",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.rameshv.thinkdo"
+      "package": "com.rameshv.thinkdo",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-secure-store",
@@ -46,7 +53,9 @@
       [
         "expo-notifications",
         {
-          "sounds": ["./assets/sounds/checkin.wav"]
+          "sounds": [
+            "./assets/sounds/checkin.wav"
+          ]
         }
       ],
       [
@@ -60,14 +69,14 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "43def8dd-5686-4982-9a95-fb09ec9ddec5"
+        "projectId": "3f969738-7340-479f-b008-0751e9d0af74"
       }
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/43def8dd-5686-4982-9a95-fb09ec9ddec5"
+      "url": "https://u.expo.dev/3f969738-7340-479f-b008-0751e9d0af74"
     }
   }
 }
